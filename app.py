@@ -109,14 +109,64 @@ PAGE = """<!doctype html><meta charset=utf-8><meta name=viewport content="width=
 <style>body{font:15px system-ui;max-width:760px;margin:30px auto;padding:0 16px;color:#10283d}button{margin-left:10px;padding:10px 18px;border-radius:8px;border:0;background:#1f6feb;color:#fff;font-weight:600}
 #r{margin-top:20px;padding:14px;border:1px solid #dbe3ec;border-radius:10px;display:none}.t{font-size:26px;font-weight:700}img{max-width:100%;border-radius:8px;margin-top:10px}.w{margin-top:18px;padding:10px;background:#fff6e5;border:1px solid #f0d9a8;border-radius:8px;font-size:13px}</style>
 <h2>Kidney albuminuria strip screen</h2><p>Upload one photo of the whole strip or cassette. The app finds the pads and reads them.</p>
-<p><b>Strip reader</b> · <a href="/risk">Risk questionnaire</a></p><div id=pre style="margin:14px 0;padding:12px;border:1px solid #dbe3ec;border-radius:10px"><b>Before you test: do any of these apply?</b><p style="margin:6px 0;font-size:13px">These can raise urine protein for a short time and give a false alarm.</p><label style="display:block;margin:4px 0"><input type=checkbox class=ck> Heavy exercise in the last 24 hours</label><label style="display:block;margin:4px 0"><input type=checkbox class=ck> Fever or any acute illness</label><label style="display:block;margin:4px 0"><input type=checkbox class=ck> Urinary tract infection</label><label style="display:block;margin:4px 0"><input type=checkbox class=ck> Menstruation</label><label style="display:block;margin:4px 0"><input type=checkbox class=ck> Very high blood sugar today</label><label style="display:block;margin:4px 0"><input type=checkbox class=ck> Very high blood pressure today</label><label style="display:block;margin:4px 0"><input type=checkbox class=ck> A heart failure flare</label><label style="display:block;margin:4px 0"><input type=checkbox class=ck> Dehydration (it mainly changes how concentrated the urine is)</label><label style="display:block;margin-top:8px;font-weight:600"><input type=checkbox id=nn> None of these apply to me today</label><div id=pw style="display:none;margin-top:8px;padding:8px;background:#fdecea;border:1px solid #f1b5ae;border-radius:8px;font-size:13px"><b>Don't test now.</b> Wait until it has passed, then test on another day. A result taken during any of these may not mean lasting kidney damage.</div></div><form id=f><input type=file name=photo accept=image/* required><button id=go disabled>Analyze</button></form><div id=r></div>
-<div class=w><b>Research prototype, not a diagnosis.</b> Accuracy is modest and not validated on real urine or on printed strips. A lab uACR and eGFR confirm. <a href="/disclaimer">Read the full disclaimer</a></div><script>const cks=[...document.querySelectorAll('.ck')];function sync(src){if(src===nn&&nn.checked)cks.forEach(c=>c.checked=false);if(src!==nn&&src.checked)nn.checked=false;const any=cks.some(c=>c.checked);pw.style.display=any?'block':'none';go.disabled=!nn.checked||any}[...cks,nn].forEach(c=>c.onchange=()=>sync(c));function resync(){const any=cks.some(c=>c.checked);pw.style.display=any?'block':'none';go.disabled=!nn.checked||any}addEventListener('pageshow',resync);resync()</script>
-<script>f.onsubmit=async e=>{e.preventDefault();r.style.display='block';if(!nn.checked||cks.some(c=>c.checked)){r.innerHTML='<b style=color:#c0392b>Tick "None of these apply to me today" first.</b>';return}r.textContent='Analyzing…';let j;try{const resp=await fetch('/analyze',{method:'POST',body:new FormData(f)});j=await resp.json()}catch(err){r.innerHTML='<b style=color:#c0392b>Could not read the result: '+String(err).replace(/</g,'&lt;')+'</b>';return}
-const im=j.annotated?`<img src="${j.annotated}">`:'';
-r.innerHTML=j.error?'<b style=color:#c0392b>'+j.error+'</b>'+im:!j.probabilities?`<div class=t>${j.band}</div><p>${j.message}</p>${j.estimates?`<p>Albumin ${j.estimates.albumin_mg_per_L} mg/L · Creatinine ${j.estimates.creatinine_mmol_per_L} mmol/L · uACR ≈ ${j.estimates.uacr_mg_per_g} mg/g</p>`:''}${im}<p><small>${j.note}</small></p>`:`<div class=t>${j.band}</div><p>${j.message}</p><p>Probabilities: ${Object.entries(j.probabilities).map(([k,v])=>k+' '+Math.round(v*100)+'%').join(' · ')}<br>Chance of albuminuria (uACR 30+): ${Math.round(j.albuminuria_probability*100)}%<br>Found: ${Object.entries(j.detections).map(([k,v])=>k+' '+v).join(', ')}</p>${im}<p><small>${j.note}</small></p>`}</script>
+<p><b>Strip reader</b> · <a href="/risk">Risk questionnaire</a></p><div id=pre style="margin:14px 0;padding:12px;border:1px solid #dbe3ec;border-radius:10px"><b>Before you test: do any of these apply?</b><p style="margin:6px 0;font-size:13px">These can raise urine protein for a short time and give a false alarm.</p><label style="display:block;margin:4px 0"><input type=checkbox class=ck> Heavy exercise in the last 24 hours</label><label style="display:block;margin:4px 0"><input type=checkbox class=ck> Fever or any acute illness</label><label style="display:block;margin:4px 0"><input type=checkbox class=ck> Urinary tract infection</label><label style="display:block;margin:4px 0"><input type=checkbox class=ck> Menstruation</label><label style="display:block;margin:4px 0"><input type=checkbox class=ck> Very high blood sugar today</label><label style="display:block;margin:4px 0"><input type=checkbox class=ck> Very high blood pressure today</label><label style="display:block;margin:4px 0"><input type=checkbox class=ck> A heart failure flare</label><label style="display:block;margin:4px 0"><input type=checkbox class=ck> Dehydration (it mainly changes how concentrated the urine is)</label><label style="display:block;margin-top:8px;font-weight:600"><input type=checkbox id=nn> None of these apply to me today</label><div id=pw style="display:none;margin-top:8px;padding:8px;background:#fdecea;border:1px solid #f1b5ae;border-radius:8px;font-size:13px"><b>Don't test now.</b> Wait until it has passed, then test on another day. A result taken during any of these may not mean lasting kidney damage.</div></div><form id=f><input type=file name=photo accept=image/* required><button id=go type=submit>Analyze</button></form><div id=r></div>
+<div class=w><b>Research prototype, not a diagnosis.</b> Accuracy is modest and not validated on real urine or on printed strips. A lab uACR and eGFR confirm. <a href="/disclaimer">Read the full disclaimer</a></div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const form=$('f'),out=$('r'),go=$('go'),nn=$('nn'),pw=$('pw');
+const cks=Array.from(document.querySelectorAll('.ck'));
+function anyTicked(){return cks.some(c=>c.checked)}
+function sync(src){
+  if(src===nn&&nn.checked)cks.forEach(c=>c.checked=false);
+  if(src&&src!==nn&&src.checked)nn.checked=false;
+  pw.style.display=anyTicked()?'block':'none';
+  go.style.opacity=(nn.checked&&!anyTicked())?'1':'0.55';
+}
+cks.concat([nn]).forEach(c=>c.addEventListener('change',()=>sync(c)));
+addEventListener('pageshow',()=>sync(null));sync(null);
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function show(j){
+  const im=j.annotated?'<img src="'+j.annotated+'">':'';
+  if(j.error)return '<b style="color:#c0392b">'+esc(j.error)+'</b>'+im;
+  let h='<div class=t>'+esc(j.band)+'</div><p>'+esc(j.message||'')+'</p>';
+  if(j.estimates)h+='<p>Albumin '+j.estimates.albumin_mg_per_L+' mg/L · Creatinine '+j.estimates.creatinine_mmol_per_L+' mmol/L · uACR ≈ '+j.estimates.uacr_mg_per_g+' mg/g</p>';
+  if(j.probabilities){
+    h+='<p>Probabilities: '+Object.keys(j.probabilities).map(k=>k+' '+Math.round(j.probabilities[k]*100)+'%').join(' · ')+'<br>Chance of albuminuria (uACR 30+): '+Math.round(j.albuminuria_probability*100)+'%';
+    if(j.detections)h+='<br>Found: '+Object.keys(j.detections).map(k=>k+' '+j.detections[k]).join(', ');
+    h+='</p>';
+  }
+  return h+im+'<p><small>'+esc(j.note||'')+'</small></p>';
+}
+async function run(ev){
+  if(ev)ev.preventDefault();
+  out.style.display='block';
+  if(!nn.checked||anyTicked()){out.innerHTML='<b style="color:#c0392b">Tick "None of these apply to me today" first (and untick anything above).</b>';return}
+  const file=form.querySelector('input[type=file]');
+  if(!file.files||!file.files.length){out.innerHTML='<b style="color:#c0392b">Choose a photo first.</b>';return}
+  out.textContent='Analyzing…';go.disabled=true;
+  try{
+    const resp=await fetch('/analyze',{method:'POST',body:new FormData(form)});
+    const text=await resp.text();let j;
+    try{j=JSON.parse(text)}catch(e){out.innerHTML='<b style="color:#c0392b">Server error ('+resp.status+'): '+esc(text.slice(0,200))+'</b>';return}
+    out.innerHTML=show(j);
+    if(j.band){window.lastResult={band:j.band,estimates:j.estimates||null,note:j.note};const c=$('chat');if(c){c.style.display='block';$('log').innerHTML='';window.chatHist=[]}}
+  }catch(err){out.innerHTML='<b style="color:#c0392b">Could not reach the app: '+esc(err)+'</b>'}
+  finally{go.disabled=false}
+}
+form.addEventListener('submit',run);
+})();
+</script>
 <div id=acc style="margin-top:20px;padding:12px;border:1px solid #dbe3ec;border-radius:10px"><b>How accurate is this?</b><div id=accb>Loading…</div></div>
 <script>fetch('/stats').then(r=>r.json()).then(S=>{const p=S.photo_real_pads,m=S.photo_simulated_strip;accb.innerHTML=`<p><b>On real paper pads (public dataset, lab uACR, ${p.n_samples} samples):</b> band score (macro-F1) is <b>${p.macro_f1}</b> for the three bands (under 30 / 30-300 / over 300); random guessing scores ${p.chance_f1} and perfect is 1.0. It separates damaged (30+) from not damaged with AUC <b>${p.auc_damaged_vs_safe}</b> (shuffled labels reach ${p.auc_shuffle_95}). It called ${p.severe_called_safe_pct}% of severe cases "safe". Recall: safe ${p.recall.safe}, moderate ${p.recall.moderate}, severe ${p.recall.severe}.</p><p><b>On simulated strips (our design, assumed colours):</b> ${m.band_accuracy_pct}% right band on ${m.n_test} test photos, ${m.severe_called_safe_pct}% severe called safe. This checks the software under bad lighting and tilt. <b>It is not real-world accuracy.</b></p><p><small>No result here has been tested on real urine on our own printed strip. ${p.source}</small></p>`});</script>
 <div id=chat style="display:none"><h3>Ask about this result</h3><div id=log></div><form id=cf><input id=q placeholder="e.g. What does uACR mean?" style="width:70%" required><button>Ask</button></form><small>AI explanation only. Not medical advice; confirm with a lab uACR.</small></div>
-<script>let last=null,hist=[];const _f=window.fetch;window.fetch=async(u,o)=>{const x=await _f(u,o);if(u=='/analyze'){x.clone().json().then(j=>{if(j.band){last={band:j.band,estimates:j.estimates||null,note:j.note};chat.style.display='block';log.innerHTML='';hist=[]}})}return x};
-cf.onsubmit=async e=>{e.preventDefault();const t=q.value;q.value='';log.innerHTML+='<p><b>You:</b> '+t.replace(/</g,'&lt;')+'</p>';const j=await(await _f('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:t,history:hist,result:last})})).json();const a=j.answer||j.error;log.innerHTML+='<p><b>Assistant:</b> '+a.replace(/</g,'&lt;')+'</p>';hist.push({role:'user',content:t},{role:'assistant',content:a})}</script>"""
+<script>
+(function(){
+const $=id=>document.getElementById(id);window.chatHist=[];
+$('cf').addEventListener('submit',async e=>{e.preventDefault();const q=$('q'),log=$('log'),t=q.value;q.value='';
+log.innerHTML+='<p><b>You:</b> '+t.replace(/</g,'&lt;')+'</p>';
+let a;try{const j=await(await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:t,history:window.chatHist,result:window.lastResult||null})})).json();a=j.answer||j.error||'No answer'}catch(err){a='Chat failed: '+err}
+log.innerHTML+='<p><b>Assistant:</b> '+String(a).replace(/</g,'&lt;')+'</p>';window.chatHist.push({role:'user',content:t},{role:'assistant',content:a})});
+})();
+</script>"""
 if __name__ == "__main__": app.run(host="0.0.0.0", port=5003)
