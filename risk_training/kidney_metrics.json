@@ -1,0 +1,53 @@
+{
+ "n": 927,
+ "prevalence": 0.2923408845738943,
+ "cv_auc": {
+  "Age only": [
+   0.625,
+   0.047
+  ],
+  "Age + systolic BP": [
+   0.691,
+   0.044
+  ],
+  "LogReg: questionnaire+vitals": [
+   0.71,
+   0.045
+  ],
+  "GradBoost: questionnaire+vitals": [
+   0.697,
+   0.038
+  ],
+  "kNN 'people like you': questionnaire+vitals": [
+   0.703,
+   0.041
+  ],
+  "LogReg: + HbA1c": [
+   0.757,
+   0.035
+  ],
+  "GradBoost: + HbA1c": [
+   0.735,
+   0.031
+  ]
+ },
+ "operating_point": {
+  "threshold": 0.20253455229748416,
+  "sens": 0.8007380073800738,
+  "spec": 0.4603658536585366,
+  "ppv": 0.38003502626970226,
+  "flagged_fraction": 0.61596548004315
+ },
+ "coef": {
+  "sys": 0.63,
+  "insulin": 0.27,
+  "age": 0.26,
+  "pills": -0.18,
+  "duration": 0.18,
+  "retinopathy": 0.13,
+  "male": 0.11,
+  "dia": -0.1,
+  "waist": 0.07,
+  "bmi": 0.02
+ }
+}

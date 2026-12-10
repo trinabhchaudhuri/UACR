@@ -1,0 +1,54 @@
+{
+ "False": {
+  "skipped": 1,
+  "albumin_log_rmse": 0.4073614552928615,
+  "creat_log_rmse": 0.10123592125467579,
+  "band_accuracy": 0.8862876254180602,
+  "macro_f1": 0.8954607518663084,
+  "severe_called_safe": 0.0,
+  "within_one_band": 1.0,
+  "confusion": [
+   [
+    92,
+    16,
+    0
+   ],
+   [
+    13,
+    139,
+    2
+   ],
+   [
+    0,
+    3,
+    34
+   ]
+  ]
+ },
+ "True": {
+  "skipped": 0,
+  "albumin_log_rmse": 0.32467502959193817,
+  "creat_log_rmse": 0.08345202815651283,
+  "band_accuracy": 0.9266666666666666,
+  "macro_f1": 0.9303026317231703,
+  "severe_called_safe": 0.0,
+  "within_one_band": 1.0,
+  "confusion": [
+   [
+    100,
+    9,
+    0
+   ],
+   [
+    9,
+    144,
+    1
+   ],
+   [
+    0,
+    3,
+    34
+   ]
+  ]
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "kidney_questionnaire": {
+  "n": 927,
+  "prevalence_pct": 29.2,
+  "auc_questionnaire": 0.71,
+  "auc_with_hba1c": 0.757,
+  "auc_age_only": 0.625,
+  "sens_pct": 80,
+  "spec_pct": 46,
+  "ppv_pct": 38,
+  "flagged_pct": 62,
+  "tiers": {
+   "LOWER": {
+    "people": 283,
+    "share_pct": 30.5,
+    "kidney_damage_pct": 15.2
+   },
+   "MODERATE": {
+    "people": 368,
+    "share_pct": 39.7,
+    "kidney_damage_pct": 23.1
+   },
+   "HIGHER": {
+    "people": 276,
+    "share_pct": 29.8,
+    "kidney_damage_pct": 51.8
+   }
+  },
+  "source": "NHANES 2015-16, adults with diabetes, 5x5 cross-validation"
+ },
+ "diabetes_questionnaire": {
+  "n": 253680,
+  "prevalence_pct": 13.9,
+  "auc": 0.82,
+  "auc_age_bmi_only": 0.745,
+  "sens_pct": 80,
+  "spec_pct": 70,
+  "flagged_pct": 37,
+  "source": "BRFSS 2015 survey"
+ },
+ "photo_real_pads": {
+  "n_samples": 100,
+  "macro_f1": 0.5,
+  "chance_f1": 0.34,
+  "recall": {
+   "safe": 0.67,
+   "moderate": 0.35,
+   "severe": 0.56
+  },
+  "severe_called_safe_pct": 20,
+  "auc_damaged_vs_safe": 0.76,
+  "auc_shuffle_95": 0.59,
+  "spec_at_90_sens_pct": 41,
+  "source": "public paper-pad dataset with lab uACR (Cobas), grouped cross-validation. Not our strip."
+ },
+ "photo_simulated_strip": {
+  "n_test": 300,
+  "band_accuracy_pct": 92.7,
+  "macro_f1": 0.93,
+  "severe_called_safe_pct": 0,
+  "albumin_log_error": 0.32,
+  "creatinine_log_error": 0.08,
+  "source": "SIMULATED strips with assumed pad colours. Tests the pipeline, not real urine."
+ }
+}

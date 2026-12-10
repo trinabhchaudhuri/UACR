@@ -1,0 +1,94 @@
+{
+ "name": "Open UACR strip v1 (draft)",
+ "size_mm": [
+  40,
+  110
+ ],
+ "px_per_mm": 10,
+ "aruco_dict": "DICT_4X4_50",
+ "fiducials": [
+  {
+   "id": 0,
+   "centre_mm": [
+    6,
+    6
+   ],
+   "size_mm": 8
+  },
+  {
+   "id": 1,
+   "centre_mm": [
+    34,
+    6
+   ],
+   "size_mm": 8
+  },
+  {
+   "id": 2,
+   "centre_mm": [
+    6,
+    52
+   ],
+   "size_mm": 8
+  },
+  {
+   "id": 3,
+   "centre_mm": [
+    34,
+    52
+   ],
+   "size_mm": 8
+  },
+  {
+   "id": 4,
+   "centre_mm": [
+    6,
+    104
+   ],
+   "size_mm": 8
+  },
+  {
+   "id": 5,
+   "centre_mm": [
+    34,
+    104
+   ],
+   "size_mm": 8
+  }
+ ],
+ "pads": {
+  "albumin": {
+   "label": "A",
+   "centre_mm": [
+    20,
+    74
+   ],
+   "radius_mm": 6
+  },
+  "creatinine": {
+   "label": "B",
+   "centre_mm": [
+    20,
+    92
+   ],
+   "radius_mm": 6
+  }
+ },
+ "colour_card": {
+  "square_mm": 5,
+  "gap_mm": 1,
+  "y_mm": 30,
+  "squares": [
+   "white",
+   "grey50",
+   "red",
+   "green",
+   "blue",
+   "yellow"
+  ]
+ },
+ "dip_end": "bottom",
+ "white_balance_from_card": false,
+ "dip_line_mm": 62,
+ "barrier_mm": 83
+}
