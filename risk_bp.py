@@ -102,7 +102,7 @@ button.go{margin-top:16px;padding:10px 18px;border-radius:8px;border:1px solid v
 <button class="go">Calculate</button></form></div>
 <div><div class="card"><h2>Result</h2><div id="res" class="small">Fill the form and press Calculate.</div></div>
 <div class="card" style="margin-top:14px"><h2>How accurate is this?</h2><div id="stats" class="small">Loading…</div></div>
-<div class="warn"><b>Research prototype, not a diagnosis.</b> Trained on US survey data (BRFSS 2015, NHANES 2015-16), which may not match Indian patients. The urine albumin-to-creatinine test (uACR) is the way to confirm kidney damage; a blood test confirms diabetes.</div></div></main>
+<div class="warn"><b>Research prototype, not a diagnosis.</b> Trained on US survey data (BRFSS 2015, NHANES 2015-16), which may not match Indian patients. The urine albumin-to-creatinine test (uACR) is the way to confirm kidney damage; a blood test confirms diabetes. <a href="/disclaimer">Read the full disclaimer</a></div></div></main>
 <script>
 let cur=1;function tab(n){cur=n;f1.classList.toggle('hide',n!=1);f2.classList.toggle('hide',n!=2);t1.classList.toggle('on',n==1);t2.classList.toggle('on',n==2);res.innerHTML='Fill the form and press Calculate.'}
 const col={HIGHER:'var(--red)',MODERATE:'var(--amb)',LOWER:'var(--grn)'};
